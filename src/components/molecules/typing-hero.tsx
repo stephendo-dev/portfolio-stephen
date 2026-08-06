@@ -7,32 +7,56 @@ export function TypingHero() {
   const introRef = useRef<HTMLParagraphElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   const titleRef = useRef<HTMLSpanElement>(null);
+  const typedRefs = useRef<Typed[]>([]);
   const [titleStart, setTitleStart] = useState(false);
 
   useEffect(() => {
+    if (!introRef.current || !nameRef.current || !titleRef.current) return;
+
+    let disposed = false;
+
     const introTyped = new Typed(introRef.current, {
       strings: [`Hello world. I'm`],
       typeSpeed: 40,
       showCursor: false,
       onComplete: () => {
-        new Typed(nameRef.current, {
+        if (disposed) return;
+
+        const nameEl = nameRef.current;
+        if (!nameEl) return;
+
+        const nameTyped = new Typed(nameEl, {
           strings: ['STEPHEN DO'],
           typeSpeed: 50,
           showCursor: false,
           onComplete: () => {
+            if (disposed) return;
+
+            const titleEl = titleRef.current;
+            if (!titleEl) return;
+
             setTitleStart(true);
-            new Typed(titleRef.current, {
+
+            const titleTyped = new Typed(titleEl, {
               strings: ['Full-stack Developer'],
               typeSpeed: 40,
               cursorChar: '_',
             });
+            typedRefs.current.push(titleTyped);
           },
         });
+        typedRefs.current.push(nameTyped);
       },
     });
 
+    typedRefs.current.push(introTyped);
+
     return () => {
-      introTyped.destroy();
+      disposed = true;
+      for (const typed of typedRefs.current) {
+        typed.destroy();
+      }
+      typedRefs.current = [];
     };
   }, []);
 

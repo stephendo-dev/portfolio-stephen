@@ -9,12 +9,12 @@ import { TypingHero } from '@/components/molecules';
 
 export default function Home() {
   return (
-    <section className="flex items-center justify-center p-5 relative">
-      <EnterAnimation className="mr-[34rem]">
-        <div className="md:space-y-8 space-y-6 relative z-10">
+    <section className="relative grid h-full grid-cols-1 items-center gap-8 overflow-hidden p-5 lg:grid-cols-2 lg:gap-0">
+      <EnterAnimation className="z-10 max-w-xl lg:justify-self-start">
+        <div className="relative space-y-6 md:space-y-8">
           <TypingHero />
           <div className="space-y-2 sm:text-sm text-xs">
-            <pre className="text-[#24292e]overflow-x-auto text-sm leading-relaxed">
+            <pre className="overflow-x-auto text-sm leading-relaxed text-[#24292e]">
               <code>
                 <span className="text-[#6a737d]">
                   {'// you can see my Github page here'}
@@ -52,8 +52,10 @@ export default function Home() {
           </Motion>
         </div>
       </EnterAnimation>
-      <div className="ml-[37.5rem] absolute h-full w-full flex flex-row items-center justify-center dark:bg-black bg-white">
-        <GlobeShowcase />
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center lg:pointer-events-auto lg:static lg:h-full lg:w-full">
+        <div className="h-[55svh] w-full opacity-35 sm:h-[60svh] lg:h-full lg:opacity-100">
+          <GlobeShowcase />
+        </div>
       </div>
     </section>
   );

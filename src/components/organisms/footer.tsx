@@ -1,3 +1,5 @@
+'use client';
+
 import {
   ChartArea,
   CircleX,
@@ -13,6 +15,9 @@ import {
   TooltipTrigger,
 } from '@/components/atoms/tooltip';
 
+const REPO_URL = 'https://github.com/huydq189/portfolio-stephen';
+const STATS_URL = 'https://github.com/huydq189/portfolio-stephen/pulse';
+
 export const Footer = () => {
   return (
     <TooltipProvider>
@@ -20,7 +25,8 @@ export const Footer = () => {
         <div className="flex items-center border-r divide-x">
           <Link
             target="_blank"
-            href="https://github.com/huydq189/portfolio-stephen"
+            rel="noopener noreferrer"
+            href={REPO_URL}
             className="flex items-center gap-x-2 px-2 py-1 hover:text-foreground text-muted-foreground transition-colors"
           >
             <GitBranch size={12} />
@@ -29,6 +35,7 @@ export const Footer = () => {
           <button
             type="button"
             aria-label="refetch"
+              onClick={() => window.location.reload()}
             className="items-center gap-x-2 px-2 py-1 md:flex hidden group hover:text-foreground text-muted-foreground transition-colors"
             data-umami-event="footer-refresh-btn"
           >
@@ -41,8 +48,9 @@ export const Footer = () => {
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <Link
-                href={''}
+                href={STATS_URL}
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="statistics"
                 className="items-center gap-x-2 px-2 py-1 md:flex hidden hover:text-foreground text-muted-foreground transition-colors"
                 data-umami-event="footer-statistics-btn"
