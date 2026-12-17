@@ -7,23 +7,22 @@ import {
   RefreshCcw,
   TriangleAlert,
 } from 'lucide-react';
-import Link from 'next/link';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/atoms/tooltip';
+import { REPO_URL } from '@/lib/constants';
 
-const REPO_URL = 'https://github.com/huydq189/portfolio-stephen';
-const STATS_URL = 'https://github.com/huydq189/portfolio-stephen/pulse';
+const STATS_URL = `${REPO_URL}/pulse`;
 
 export const Footer = () => {
   return (
     <TooltipProvider>
-      <footer className="border-t text-off-white text-xs flex items-center justify-between select-none bg-layout relative z-30">
+      <footer className="border-t text-xs flex items-center justify-between select-none relative z-30">
         <div className="flex items-center border-r divide-x">
-          <Link
+          <a
             target="_blank"
             rel="noopener noreferrer"
             href={REPO_URL}
@@ -31,11 +30,11 @@ export const Footer = () => {
           >
             <GitBranch size={12} />
             <p>main</p>
-          </Link>
+          </a>
           <button
             type="button"
-            aria-label="refetch"
-              onClick={() => window.location.reload()}
+            aria-label="Reload page"
+            onClick={() => window.location.reload()}
             className="items-center gap-x-2 px-2 py-1 md:flex hidden group hover:text-foreground text-muted-foreground transition-colors"
             data-umami-event="footer-refresh-btn"
           >
@@ -47,7 +46,7 @@ export const Footer = () => {
 
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
-              <Link
+              <a
                 href={STATS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -56,7 +55,7 @@ export const Footer = () => {
                 data-umami-event="footer-statistics-btn"
               >
                 <ChartArea size={16} />
-              </Link>
+              </a>
             </TooltipTrigger>
             <TooltipContent>Statistics</TooltipContent>
           </Tooltip>
@@ -74,15 +73,14 @@ export const Footer = () => {
           </Tooltip>
         </div>
 
-        <div className="flex items-center divide-x divide border-l">
-          <Link
+        <div className="flex items-center divide-x border-l">
+          <a
             href="mailto:doquochuy189@gmail.com"
-            target="_blank"
             className="items-center gap-x-1.5 px-2 py-1 md:flex hidden text-muted-foreground hover:text-foreground transition-colors"
           >
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
             <span>Available for work</span>
-          </Link>
+          </a>
         </div>
       </footer>
     </TooltipProvider>

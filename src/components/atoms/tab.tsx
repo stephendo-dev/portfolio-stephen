@@ -1,88 +1,68 @@
-'use client';
-
 import { X } from 'lucide-react';
 import Link from 'next/link';
-import * as React from 'react';
+import type * as React from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
 import classes from './tab.module.css';
 
-interface BrowserTabProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+interface BrowserTabProps extends React.HTMLAttributes<HTMLDivElement> {
   logo: React.ReactNode;
   href: string;
-  title?: string;
-  icon?: React.ReactNode;
+  title: string;
+  isActive: boolean;
+  showDivider: boolean;
+  /** Shows a close button when set. */
   onClose?: () => void;
-  closable?: boolean;
-  showDivider?: boolean;
-  isActive?: boolean;
 }
 
-const BrowserTab = React.forwardRef<HTMLAnchorElement, BrowserTabProps>(
-  (
-    {
-      logo,
-      href,
-      className,
-      title = 'New Tab',
-      icon,
-      onClose,
-      closable = true,
-      showDivider = false,
-      isActive = false,
-      ...props
-    },
-    ref,
-  ) => {
-    return (
+export function BrowserTab({
+  logo,
+  href,
+  title,
+  isActive,
+  showDivider,
+  onClose,
+  className,
+  ...props
+}: BrowserTabProps) {
+  return (
+    <div
+      className={cn(classes.tab, isActive && classes['tab--active'], className)}
+      {...props}
+    >
       <Link
-        ref={ref}
         href={href}
+        aria-current={isActive ? 'page' : undefined}
         className={cn(
-          classes.tab,
-          isActive ? classes['tab--active'] : classes['tab--inactive'],
-          className,
-          'dark:bg-[#202124]',
+          'flex items-center gap-2.5 mx-1.5 p-1.5 rounded-lg cursor-default',
+          onClose && 'pr-7',
+          !isActive &&
+            'hover:bg-chrome-hover transition duration-200 ease-linear',
         )}
-        {...props}
       >
-        <div
-          className={cn(
-            'relative flex items-center mx-1.5 py-1 px-1',
-            !isActive &&
-              'hover:bg-[#C7CCD2] rounded-lg transition duration-200 ease-linear',
-          )}
-        >
-          <div className={cn('flex items-center gap-2.5 flex-1 p-0.5')}>
-            <div className="flex-shrink-0">{logo}</div>
-            <div className="flex-1">
-              <div className="text-xs font-medium truncate cursor-default">
-                {title}
-              </div>
-            </div>
-            <Button
-              className="size-4"
-              variant="ghost"
-              size="icon"
-              aria-label="Close tab"
-            >
-              <X className="text-[#5F6368] scale-80" />
-            </Button>
-          </div>
-        </div>
-        <span
-          className={cn(
-            'absolute right-0 top-[6px] bottom-[12px] w-[1.8px] bg-[#5F6368] rounded-[10px] z-[1] pointer-events-none transition-opacity duration-200',
-            !isActive && showDivider !== false ? 'opacity-30' : 'opacity-0',
-          )}
-          aria-hidden="true"
-        />
+        <span className="shrink-0" aria-hidden="true">
+          {logo}
+        </span>
+        <span className="min-w-0 text-xs font-medium truncate">{title}</span>
       </Link>
-    );
-  },
-);
-
-BrowserTab.displayName = 'BrowserTab';
-
-export { BrowserTab };
+      {onClose && (
+        <Button
+          className="absolute right-3 top-1.5 size-4 hover:bg-toolbar-hover"
+          variant="ghost"
+          size="icon"
+          aria-label={`Close ${title}`}
+          onClick={onClose}
+        >
+          <X className="text-muted-foreground scale-80" />
+        </Button>
+      )}
+      <span
+        className={cn(
+          'absolute right-0 top-1.5 bottom-3 w-[1.8px] bg-muted-foreground rounded-full z-[1] pointer-events-none transition-opacity duration-200',
+          !isActive && showDivider ? 'opacity-30' : 'opacity-0',
+        )}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}

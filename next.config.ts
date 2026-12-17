@@ -1,15 +1,14 @@
 import type { NextConfig } from 'next';
 
-const isDev = process.argv.indexOf('dev') !== -1;
-const isBuild = process.argv.indexOf('build') !== -1;
-if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
+// In development Velite runs beside Next.js and rebuilds on every change of
+// src/content. For a build, the `build` script runs it first, to completion.
+if (process.argv.includes('dev') && !process.env.VELITE_STARTED) {
   process.env.VELITE_STARTED = '1';
-  import('velite').then((m) => m.build({ watch: isDev, clean: !isDev }));
+  import('velite').then((m) => m.build({ watch: true, clean: false }));
 }
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   async redirects() {
     return [
       {
