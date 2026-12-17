@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="flex items-center justify-center flex-col p-5">
+    <section className="flex items-center justify-center flex-col overflow-y-auto p-5">
       <div className="relative text-center">
         <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
           Page not found :(

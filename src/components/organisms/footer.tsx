@@ -50,7 +50,7 @@ export const Footer = () => {
                 href={STATS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="statistics"
+                aria-label="Repository activity"
                 className="items-center gap-x-2 px-2 py-1 md:flex hidden hover:text-foreground text-muted-foreground transition-colors"
                 data-umami-event="footer-statistics-btn"
               >
@@ -76,7 +76,7 @@ export const Footer = () => {
         <div className="flex items-center divide-x border-l">
           <a
             href="mailto:doquochuy189@gmail.com"
-            className="items-center gap-x-1.5 px-2 py-1 md:flex hidden text-muted-foreground hover:text-foreground transition-colors"
+            className="flex items-center gap-x-1.5 px-2 py-1 text-muted-foreground hover:text-foreground transition-colors"
           >
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
             <span>Available for work</span>

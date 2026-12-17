@@ -9,11 +9,11 @@ import { TypingHero } from '@/components/molecules';
 
 export default function Home() {
   return (
-    <section className="relative grid min-h-0 grid-cols-1 items-center gap-8 overflow-hidden p-5 lg:grid-cols-2 lg:gap-4 xl:gap-6">
+    <section className="relative grid min-h-0 grid-cols-1 items-center gap-8 overflow-x-hidden overflow-y-auto p-5 lg:grid-cols-2 lg:gap-4 xl:gap-6">
       <EnterAnimation className="z-10 max-w-xl lg:justify-self-end lg:pr-4">
         <div className="relative space-y-6 md:space-y-8">
           <TypingHero />
-          <pre className="whitespace-pre-wrap break-words text-xs sm:text-sm leading-relaxed">
+          <pre className="whitespace-pre-wrap break-words text-xs sm:text-sm lg:text-xs xl:text-sm leading-relaxed">
             <code>
               <span className="text-syntax-comment">
                 {'// you can see my GitHub page here'}
@@ -25,7 +25,7 @@ export default function Home() {
                 href="https://github.com/stephendo-dev"
                 target="_blank"
                 rel="noopener"
-                className="text-syntax-string hover:underline"
+                className="whitespace-nowrap text-syntax-string underline underline-offset-4 hover:no-underline"
               >
                 'https://github.com/stephendo-dev'
               </a>

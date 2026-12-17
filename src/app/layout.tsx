@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import { ResponsiveIndicator, ThemeWrapper } from '@/components/atoms';
 import { Footer, TitleBar } from '@/components/organisms';
@@ -41,6 +41,13 @@ export const metadata: Metadata = {
     title: 'Stephen',
     card: 'summary_large_image',
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
 };
 
 export default function RootLayout({

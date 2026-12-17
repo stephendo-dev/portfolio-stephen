@@ -49,5 +49,10 @@ export default async function Page({ params }: AboutPageProps) {
   const about = getContent((await params).title);
   if (!about) notFound();
 
-  return <MDXComponent code={about.code} />;
+  return (
+    <>
+      <h1 className="sr-only">{about.title}</h1>
+      <MDXComponent code={about.code} />
+    </>
+  );
 }
