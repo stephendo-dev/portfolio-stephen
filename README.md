@@ -41,4 +41,4 @@ pnpm knip
 
 - If Corepack prompts before downloading pnpm, run commands with `COREPACK_ENABLE_DOWNLOAD_PROMPT=0`.
 - Velite runs before `next build` (in `pnpm build`) and watches `src/content` in development.
-- Absolute URLs (canonical, sitemap, social cards) use `NEXT_PUBLIC_WEBSITE_URL`, or the production domain that Vercel sets in `VERCEL_PROJECT_PRODUCTION_URL`.
+- Absolute URLs (canonical, sitemap, social cards) use `NEXT_PUBLIC_WEBSITE_URL`, else `https://portfolio-stephen-cyan.vercel.app` on Vercel.
