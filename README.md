@@ -4,19 +4,21 @@ Personal portfolio built with Next.js App Router, Tailwind CSS, Velite (MDX cont
 
 ## Architecture
 
-- Runtime: Next.js 15 App Router (`src/app`)
+- Runtime: Next.js 15.5 App Router (`src/app`)
 - Content source: MDX files in `src/content/about`, indexed by Velite and consumed through `#velite`
 - UI structure:
 	- `src/components/atoms`: base UI primitives
 	- `src/components/molecules`: composed pieces (search bar, typing hero, mdx renderer)
 	- `src/components/organisms`: frame-level sections (title bar, footer)
 - Shared helpers: `src/lib`
+- Theme: light, dark or system (`next-themes`). The colours are CSS variables in `src/app/globals.css`; the menu is `src/components/molecules/theme-menu.tsx`
 
 ## Routes
 
 - `/`: hero landing page
 - `/about/[title]`: content pages generated from MDX (`personal.ts`, `work.ts`)
-- `/robots.txt`: robots metadata route
+- `/robots.txt`, `/sitemap.xml`: crawler metadata
+- `/opengraph-image`, `/about/[title]/opengraph-image`: social cards
 
 ## Run Commands
 
@@ -29,12 +31,14 @@ pnpm start
 ## Check Commands
 
 ```bash
-pnpm lint
-pnpm format
+pnpm typecheck
+pnpm lint     # check only
+pnpm format   # fix formatting, imports and safe lint errors
 pnpm knip
 ```
 
 ## Notes
 
 - If Corepack prompts before downloading pnpm, run commands with `COREPACK_ENABLE_DOWNLOAD_PROMPT=0`.
-- Velite runs during build/dev and watches `src/content` in development.
+- Velite runs before `next build` (in `pnpm build`) and watches `src/content` in development.
+- Absolute URLs (canonical, sitemap, social cards) use `NEXT_PUBLIC_WEBSITE_URL`, or the production domain that Vercel sets in `VERCEL_PROJECT_PRODUCTION_URL`.

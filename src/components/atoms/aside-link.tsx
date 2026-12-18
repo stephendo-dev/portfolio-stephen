@@ -1,40 +1,37 @@
 'use client';
 
-import type { ClassValue } from 'clsx';
 import Link from 'next/link';
-import { useSearchParams, useSelectedLayoutSegment } from 'next/navigation';
+import { useSelectedLayoutSegment } from 'next/navigation';
 
 import { cn } from '@/lib/utils';
 
-type Props = {
+interface AsideLinkProps {
   href: string;
+  /** The route segment under the layout that this link points to. */
+  segment: string;
   children: React.ReactNode;
-  title?: string | null;
-  className?: ClassValue;
-} & React.AnchorHTMLAttributes<HTMLAnchorElement>;
+  className?: string;
+}
 
 export const AsideLink = ({
   href,
+  segment,
   children,
-  title,
   className,
-  ...props
-}: Props) => {
-  const segment = useSelectedLayoutSegment();
-  const tag = useSearchParams().get('tag');
-  const isActive = tag === title || segment === title;
+}: AsideLinkProps) => {
+  const isActive = useSelectedLayoutSegment() === segment;
 
   return (
     <Link
       href={href}
+      aria-current={isActive ? 'page' : undefined}
       className={cn(
+        'w-full transition-colors flex items-center gap-x-2.5 px-5 py-1 hover:bg-primary/10',
         isActive
           ? 'text-foreground bg-primary/10'
-          : 'text-muted-foreground hover:text-foreground hover:bg-primary/10',
-        'w-full transition-colors flex items-center gap-x-2.5 hover:bg-primary/10 px-5 py-1',
+          : 'text-muted-foreground hover:text-foreground',
         className,
       )}
-      {...props}
     >
       {children}
     </Link>

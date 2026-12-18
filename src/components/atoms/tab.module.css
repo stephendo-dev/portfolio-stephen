@@ -1,9 +1,8 @@
 @reference "tailwindcss";
 
 .tab {
-  @apply cursor-default relative w-64 h-[2.125rem];
+  @apply relative w-64 min-w-0 h-[2.125rem];
 }
-
 
 .tab::before,
 .tab::after {
@@ -22,13 +21,14 @@
 }
 
 .tab--active {
-  @apply bg-white rounded-tl-lg rounded-tr-lg z-10;
+  @apply rounded-tl-lg rounded-tr-lg z-10;
+  background-color: var(--toolbar);
 }
 
 .tab--active::before {
-  box-shadow: 8px 0 0 0 #ffffff;
+  box-shadow: 8px 0 0 0 var(--toolbar);
 }
 
 .tab--active::after {
-  box-shadow: -8px 0 0 0 #ffffff;
+  box-shadow: -8px 0 0 0 var(--toolbar);
 }

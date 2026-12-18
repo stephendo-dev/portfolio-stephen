@@ -1,70 +1,88 @@
-import { ArrowLeft, ArrowRight, LockIcon, RotateCw, StarIcon } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage, Button } from '../atoms';
+'use client';
+
+import {
+  ArrowLeft,
+  ArrowRight,
+  LockIcon,
+  RotateCw,
+  StarIcon,
+} from 'lucide-react';
+import { useRouter, useSelectedLayoutSegments } from 'next/navigation';
+import { REPO_URL } from '@/lib/constants';
+import { cn } from '@/lib/utils';
+import { Button } from '../atoms';
+import { ThemeMenu } from './theme-menu';
+
+const toolbarButton = 'hover:bg-toolbar-hover rounded-full';
 
 export function SearchBar() {
+  const router = useRouter();
+  const page = useSelectedLayoutSegments().at(-1) ?? 'page.tsx';
+  // Next.js names the segment of the 404 page `/_not-found`.
+  const file = page.startsWith('/_') ? '404' : page;
+
   return (
-    <div className="w-full bg-white border-b dark:bg-[#35363A] dark:border-gray-700 py-1">
-      <div className="flex items-center justify-between max-w-full">
-        <div className="flex items-center mx-3">
-          <div className="flex items-center">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Go back"
-              className="hover:bg-gray-100 rounded-full transition-colors active:bg-gray-200"
-            >
-              <ArrowLeft />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Go forward"
-              className="hover:bg-gray-100 rounded-full transition-colors active:bg-gray-200"
-            >
-              <ArrowRight />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Refresh page"
-              className="hover:bg-gray-100 rounded-full transition-colors active:bg-gray-200"
-            >
-              <RotateCw />
-            </Button>
-          </div>
-        </div>
-        <div className="flex-1">
-          <div className="flex items-center bg-gray-100 rounded-full border border-transparent hover:border-gray-300 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500 transition-all">
-            <div className="flex items-center gap-2 mx-3">
-              <LockIcon className="h-3 w-3 text-gray-600" />
-            </div>
-            <input
-              type="text"
-              readOnly
-              className="text-center flex-1 bg-transparent outline-none text-sm text-gray-800 placeholder-gray-500 h-7"
-              placeholder="page.tsx > portfolio-stephen"
-            />
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Bookmark page"
-              className="h-6 w-6 hover:bg-gray-200 rounded-full transition-colors mx-3 active:bg-gray-300"
-            >
-              <StarIcon className="h-3 w-3 text-gray-600" />
-            </Button>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 mx-3">
-          <Avatar className="size-6">
-            <AvatarImage
-              src="https://ui-avatars.com/api/?name=Stephen+Do&background=111827&color=ffffff&size=64"
-              alt="Stephen Do"
-            />
-            <AvatarFallback>HD</AvatarFallback>
-          </Avatar>
-          <div className="flex items-center" />
-        </div>
+    <div className="flex items-center gap-2 w-full px-3 py-1 bg-toolbar border-b">
+      <div className="flex items-center shrink-0">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Go back"
+          className={toolbarButton}
+          onClick={() => router.back()}
+        >
+          <ArrowLeft />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Go forward"
+          className={cn(toolbarButton, 'hidden sm:inline-flex')}
+          onClick={() => router.forward()}
+        >
+          <ArrowRight />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Reload page"
+          className={toolbarButton}
+          onClick={() => window.location.reload()}
+        >
+          <RotateCw />
+        </Button>
       </div>
+      <div className="flex flex-1 min-w-0 h-7.5 items-center gap-2 px-3 bg-omnibox rounded-full">
+        <LockIcon
+          className="size-3 shrink-0 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <p className="flex-1 min-w-0 truncate text-center text-sm text-muted-foreground">
+          {file} &gt; portfolio-stephen
+        </p>
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="hidden sm:inline-flex size-6 hover:bg-toolbar-hover rounded-full text-muted-foreground"
+        >
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star this site on GitHub"
+          >
+            <StarIcon />
+          </a>
+        </Button>
+      </div>
+      <ThemeMenu />
+      <span
+        className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gray-900 text-[10px] font-semibold text-white dark:bg-gray-100 dark:text-gray-900"
+        aria-hidden="true"
+      >
+        SD
+      </span>
     </div>
   );
 }

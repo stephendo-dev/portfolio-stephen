@@ -1,18 +1,18 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import { ResponsiveIndicator, ThemeWrapper } from '@/components/atoms';
 import { Footer, TitleBar } from '@/components/organisms';
-import { ENV } from '@/lib/constants';
+import { SITE_URL } from '@/lib/constants';
 import './globals.css';
 
 const manrope = Manrope({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-manrope', // Optional: for use with Tailwind CSS
+  variable: '--font-manrope',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(ENV.NEXT_PUBLIC_WEBSITE_URL),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Stephen',
     template: '%s | Stephen',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Stephen',
     description: 'Get to know me, Stephen, through this website!',
-    url: ENV.NEXT_PUBLIC_WEBSITE_URL,
+    url: '/',
     siteName: 'Stephen',
     locale: 'en_US',
     type: 'website',
@@ -41,9 +41,13 @@ export const metadata: Metadata = {
     title: 'Stephen',
     card: 'summary_large_image',
   },
-  verification: {
-    google: ENV.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
-  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
 };
 
 export default function RootLayout({
@@ -52,12 +56,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={manrope.className}>
+    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+      <body>
         <ThemeWrapper
           attribute="class"
-          defaultTheme="light"
-          // enableSystem
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <main>

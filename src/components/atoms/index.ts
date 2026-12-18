@@ -1,6 +1,5 @@
 export * from './accordion';
 export * from './aside-link';
-export * from './avatar';
 export * from './button';
 export * from './dropdown-menu';
 export * from './enter-animation';
@@ -9,6 +8,5 @@ export * from './page-loading';
 export * from './responsive-indicator';
 export * from './tab';
 export * from './theme-wrapper';
-export * from './tile';
 export * from './tooltip';
 export * from './world';
