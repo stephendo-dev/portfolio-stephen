@@ -1,9 +1,10 @@
-// Vercel sets VERCEL_PROJECT_PRODUCTION_URL (no protocol) on every deployment.
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// The address of the live site. Set NEXT_PUBLIC_WEBSITE_URL to use a custom domain once its DNS works.
+// Vercel's own production domain setting is not used: it can name a domain that does not resolve.
+const PRODUCTION_URL = 'https://portfolio-stephen-cyan.vercel.app';
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_WEBSITE_URL ||
-  (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000')
+  (process.env.VERCEL ? PRODUCTION_URL : 'http://localhost:3000')
 ).replace(/\/+$/, '');
 
 export const REPO_URL = 'https://github.com/stephendo-dev/portfolio-stephen';
