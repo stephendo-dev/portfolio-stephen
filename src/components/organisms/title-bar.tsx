@@ -1,7 +1,7 @@
 'use client';
 import { useRouter, useSelectedLayoutSegment } from 'next/navigation';
 import { useState } from 'react';
-import { HomeLogo, InfoLogo } from '@/assets/svg';
+import { HomeLogo, InfoLogo, PortfolioLogo } from '@/assets/svg';
 import { BrowserTab } from '@/components/atoms';
 import { SearchBar, WindowControls } from '@/components/molecules';
 
@@ -17,6 +17,12 @@ const tabs = [
     href: '/about/personal.ts',
     title: 'About me',
     logo: <InfoLogo width={16} height={16} />,
+  },
+  {
+    segment: 'portfolio',
+    href: '/portfolio',
+    title: 'Portfolio',
+    logo: <PortfolioLogo width={16} height={16} />,
   },
 ];
 

@@ -17,6 +17,7 @@ Personal portfolio built with Next.js App Router, Tailwind CSS, Velite (MDX cont
 
 - `/`: hero landing page
 - `/about/[title]`: content pages generated from MDX (`personal.ts`, `work.ts`)
+- `/portfolio`: SlotWise, with screenshots and links to the live demo and the source
 - `/robots.txt`, `/sitemap.xml`: crawler metadata
 - `/opengraph-image`, `/about/[title]/opengraph-image`: social cards
 

@@ -1,7 +1,7 @@
 @reference "tailwindcss";
 
 .tab {
-  @apply relative w-64 min-w-0 h-[2.125rem];
+  @apply relative min-w-0 h-[2.125rem];
 }
 
 .tab::before,
