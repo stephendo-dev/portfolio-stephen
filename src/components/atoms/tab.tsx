@@ -27,7 +27,12 @@ export function BrowserTab({
 }: BrowserTabProps) {
   return (
     <div
-      className={cn(classes.tab, isActive && classes['tab--active'], className)}
+      className={cn(
+        classes.tab,
+        'w-64',
+        isActive ? classes['tab--active'] : 'max-sm:w-12 max-sm:shrink-0',
+        className,
+      )}
       {...props}
     >
       <Link
@@ -43,7 +48,15 @@ export function BrowserTab({
         <span className="shrink-0" aria-hidden="true">
           {logo}
         </span>
-        <span className="min-w-0 text-xs font-medium truncate">{title}</span>
+        {/* On a phone an inactive tab shows its icon only; its name stays for screen readers. */}
+        <span
+          className={cn(
+            'min-w-0 text-xs font-medium truncate',
+            !isActive && 'max-sm:sr-only',
+          )}
+        >
+          {title}
+        </span>
       </Link>
       {onClose && (
         <Button
